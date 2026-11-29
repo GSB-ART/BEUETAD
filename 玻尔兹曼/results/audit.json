@@ -1,7 +1,0 @@
-{
-  "validation_only_selection": true,
-  "target_precision_constraint": false,
-  "all675_preserved": true,
-  "selection_unchanged_after_test": true,
-  "new_test_evaluated": true
-}
