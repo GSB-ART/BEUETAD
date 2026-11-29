@@ -1,0 +1,41 @@
+{
+  "selected": {
+    "method": "normal_window_reference",
+    "window_seconds": 60,
+    "reference_count": 12.150300601202405,
+    "k": 2.5,
+    "mu": 150.82584733561956,
+    "sigma": 133.3874010556039,
+    "threshold": 484.2943499746293,
+    "metrics": {
+      "train": {
+        "flows": 7935,
+        "benign": 6063,
+        "malicious": 1872,
+        "tn": 5873,
+        "fp": 190,
+        "fn": 65,
+        "tp": 1807,
+        "accuracy": 0.9678638941398866,
+        "f1": 0.9340914965107263,
+        "recall": 0.9652777777777778,
+        "precision": 0.9048572859288934
+      },
+      "validation": {
+        "flows": 992,
+        "benign": 968,
+        "malicious": 24,
+        "tn": 968,
+        "fp": 0,
+        "fn": 9,
+        "tp": 15,
+        "accuracy": 0.9909274193548387,
+        "f1": 0.7692307692307693,
+        "recall": 0.625,
+        "precision": 1.0
+      }
+    }
+  },
+  "qualified_candidates": 9,
+  "test_evaluated_at_selection": false
+}

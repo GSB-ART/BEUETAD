@@ -1,0 +1,10 @@
+{
+  "checkpoint_reloaded_without_fit": true,
+  "all_9919_predictions_identical": true,
+  "all_992_test_flows_scored": true,
+  "all_residuals_finite": true,
+  "training_normal_mu_sigma_match": true,
+  "threshold_matches_frozen_selection": true,
+  "all_split_metrics_identical": true,
+  "checkpoint_file_unchanged": true
+}

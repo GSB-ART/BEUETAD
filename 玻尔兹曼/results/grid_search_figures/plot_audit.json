@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "training_performed": false,
+  "test_metrics_read": false,
+  "all_675_unique_candidates_preserved": true,
+  "all_plot_cells_match_saved_validation_records": true,
+  "selected_slice_records": 27,
+  "pdf_pages": 4,
+  "selected": {
+    "window_seconds": 60,
+    "bins_per_dimension": 12,
+    "gaussian_sigma_bins": 0.5,
+    "k": 2.5
+  },
+  "selected_validation_f1": 0.8,
+  "highest_f1_ties": 2,
+  "ties_after_accuracy_rule": 2,
+  "source_sha256": {
+    "D:\\git\u7ec3\u4e60\\fervour\\\u4e09\u6a21\u578b\u7edf\u4e00811_20261123\\\u73bb\u5c14\u5179\u66fc_\u9a8c\u8bc1\u8d85\u53c2\u6269\u5927\u641c\u7d22_20261124\\results\\all_675_combinations.json": "a943a5213d45058cdc1cacaeb18df4be291325c06a3b627651c5cf83a6b502ad",
+    "D:\\git\u7ec3\u4e60\\fervour\\\u4e09\u6a21\u578b\u7edf\u4e00811_20261123\\\u73bb\u5c14\u5179\u66fc_\u9a8c\u8bc1\u8d85\u53c2\u6269\u5927\u641c\u7d22_20261124\\results\\selection.json": "110c5c30f0afd6a0e87f9302c311cd39f0d094c07c3db5a01c7218a273124d7a",
+    "D:\\git\u7ec3\u4e60\\fervour\\\u4e09\u6a21\u578b\u7edf\u4e00811_20261123\\\u73bb\u5c14\u5179\u66fc_\u9a8c\u8bc1\u8d85\u53c2\u6269\u5927\u641c\u7d22_20261124\\protocol.json": "8c40b5a30c459a98d4547ca8476c60f1c53898fce79e44d2870f1498c28ffbf5"
+  },
+  "pdf_sha256": "d4cdb5d6b97b8499bd2c549b254b17f817affd866864660a954d80ffd78dd77d"
+}
