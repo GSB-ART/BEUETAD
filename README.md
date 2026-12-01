@@ -1,31 +1,67 @@
-# 玻尔兹曼模型论文实验代码
+# BEUETAD
 
-对应 Testbed D 完整 992 条测试流的论文结果。窗口 60 秒、每维 12 分箱、平滑带宽 0.5、阈值系数 k = 2.5。
+## 1. 论文说明
 
-| Accuracy | F1 | Recall | Precision |
-|---:|---:|---:|---:|
-| 99.50% | 88.37% | 82.61% | 95.00% |
+本仓库提供论文《基于玻尔兹曼方程的恶意流量检测》的配套实验代码。本文以网络流为检测单位，利用玻尔兹曼方程中的时间演化、统计漂移、外力驱动和碰撞四个分项构建残差，以流量偏离正常参考状态的程度判定异常。
 
-整个目录可一起复制。模型计算代码、固定划分、原始 Parquet 压缩包和已保存的权重都随目录提供。运行使用本机 Conda 环境 enc-ratio-tqh-d（Python 3.12.16，CPU）。
+## 2. 代码仓库说明
 
-## 在 VS Code 运行
+- 读取 TQH-C2 Testbed D 的流级 Parquet，并按固定清单匹配流记录和数据划分。
+- 使用正常训练流拟合相空间参考密度，计算四项方程残差，并依据正常训练流的残差统计量设置阈值 `μ + kσ`。
+- 在验证集上比较 675 组超参数组合，优先选择 F1 最高的配置，F1 并列时比较 Accuracy。
+- 复核归档模型的逐流预测，输出 Accuracy、F1、Recall 和 Precision，并从归档搜索结果生成超参数网格图。
 
-打开本目录。在「运行和调试」选「复核论文结果」后按 F5，从已保存模型重新计算 9,919 条流的残差与预测。程序对照归档结果，输出完整测试集的四项指标。
+## 3. 文件目录结构
 
-要重新运行 675 组搜索，选「重新运行675组搜索」后按 F5。新运行写入 rerun_results 目录，以验证集 F1 选参，Accuracy 用于处理同分。输出目录内已有完成记录时，脚本会提示已完成。可用 run_search.py --output 新目录 指定另一次运行的位置。
+```text
+BEUETAD/
+├── README.md
+├── protocol.json
+├── run_search.py
+├── verify_saved_model.py
+├── plot_grid_search.py
+├── experiment_support.py
+├── phase_space.py
+├── phase_space_refined.py
+├── corrected_model.py
+├── tail_preserving_model.py
+├── complete_boundary_model.py
+└── reference_density_model.py
+```
 
-| 文件或目录 | 用途 |
-|---|---|
-| run_search.py | 拟合、验证集网格搜索、固定配置评估 |
-| verify_saved_model.py | 加载已保存模型、重算和复核指标 |
-| phase_space.py、phase_space_refined.py、tail_preserving_model.py | 相空间特征、密度估计和离散计算 |
-| complete_boundary_model.py | 时间窗边界修正 |
-| corrected_model.py | 碰撞项及关联强度计算 |
-| reference_density_model.py | 正常训练窗口计数基准 |
-| experiment_support.py | 数据读取、固定划分核对、拟合和指标计算 |
-| config/selected_model.json、results/selection.json | 最终配置、阈值与验证指标 |
-| data/ | Testbed D 流级数据和固定 8∶1∶1 划分清单 |
-| results/ | 论文模型、逐流预测、四项指标与 675 组搜索数据 |
-| plot_grid_search.py | 用归档验证数据画图，需安装 Matplotlib，本机可用 pytorch Conda 环境运行 |
+| 文件 | 用途 |
+| --- | --- |
+| `protocol.json` | 记录超参数候选范围、验证集选参规则和测试评估流程 |
+| `run_search.py` | 运行 675 组搜索，保存逐组指标和选中配置 |
+| `verify_saved_model.py` | 加载归档模型，复算各分区指标并核对逐流预测 |
+| `plot_grid_search.py` | 根据归档搜索结果导出网格图和绘图数据 |
+| `experiment_support.py` | 读取并校验数据，计算流级残差和检测指标 |
+| `phase_space.py`、`phase_space_refined.py` | 构建流级相空间特征，估计密度和计算离散项 |
+| `corrected_model.py`、`tail_preserving_model.py` | 实现碰撞项和相空间边界处理 |
+| `complete_boundary_model.py` | 处理时间窗口边界 |
+| `reference_density_model.py` | 以正常训练窗口的流数为基准对密度进行归一化 |
 
-主要依赖为 NumPy 2.2.6、SciPy 1.18.1、pandas 2.3.3、PyArrow 21.0.0、scikit-learn 1.7.2 和 joblib 1.6.0。若在另一台电脑运行，请在 VS Code 选好该电脑的解释器并更新 .vscode 中的解释器路径。
+## 4. 运行环境与依赖
+
+归档实验使用 Windows、CPU 和 Conda 环境 `enc-ratio-tqh-d`，Python 版本为 **3.12.16**。
+
+| 依赖 | 实验环境版本 |
+| --- | --- |
+| NumPy | 2.2.6 |
+| SciPy | 1.18.1 |
+| pandas | 2.3.3 |
+| PyArrow | 21.0.0 |
+| scikit-learn | 1.7.2 |
+| joblib | 1.6.0 |
+| Matplotlib（绘图） | 3.9.4 |
+
+## 5. 数据准备
+
+实验使用公开数据集 **TQH-C2 Testbed D** 的流级特征文件 `TQH-C2_features_D.zip`，读取其中的 `features_D/testbed_D.parquet`。原表包含 11,528 条流。构建划分清单时，保留 `proto = tcp` 且 JA4 指纹以 `t` 开头的记录，得到 9,919 条 TCP/TLS 流。按流开始时间排序，以约 8∶1∶1 划分。 [TQH-C2 官方发布页](https://zenodo.org/records/21523144)
+
+| 数据分区 | 正常流 | 恶意流 | 合计 |
+| --- | ---: | ---: | ---: |
+| 训练集 | 6,063 | 1,872 | 7,935 |
+| 验证集 | 968 | 24 | 992 |
+| 测试集 | 969 | 23 | 992 |
+| 合计 | 8,000 | 1,919 | 9,919 |
