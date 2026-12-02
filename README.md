@@ -9,7 +9,7 @@
 - 读取 TQH-C2 Testbed D 的流级 Parquet，并按固定清单匹配流记录和数据划分。
 - 使用正常训练流拟合相空间参考密度，计算四项方程残差，并依据正常训练流的残差统计量设置阈值 `μ + kσ`。
 - 在验证集上比较 675 组超参数组合，优先选择 F1 最高的配置，F1 并列时比较 Accuracy。
-- 复核归档模型的逐流预测，输出 Accuracy、F1、Recall 和 Precision，并从归档搜索结果生成超参数网格图。
+- 对模型进行逐流预测，输出 Accuracy、Recall、Precision 和 F1，并根据验证集生成超参数网格图。
 
 ## 3. 文件目录结构
 
@@ -53,11 +53,15 @@ BEUETAD/
 | PyArrow | 21.0.0 |
 | scikit-learn | 1.7.2 |
 | joblib | 1.6.0 |
-| Matplotlib（绘图） | 3.9.4 |
+| Matplotlib | 3.9.4 |
 
 ## 5. 数据准备
 
-实验使用公开数据集 **TQH-C2 Testbed D** 的流级特征文件 `TQH-C2_features_D.zip`，读取其中的 `features_D/testbed_D.parquet`。原表包含 11,528 条流。构建划分清单时，保留 `proto = tcp` 且 JA4 指纹以 `t` 开头的记录，得到 9,919 条 TCP/TLS 流。按流开始时间排序，以约 8∶1∶1 划分。 [TQH-C2 官方发布页](https://zenodo.org/records/21523144)
+实验使用公开数据集 **TQH-C2 Testbed D** 的流级特征文件 `TQH-C2_features_D.zip`，读取其中的 `features_D/testbed_D.parquet`。原表包含 11,528 条流。
+
+数据清洗时，保留 `proto = tcp` 且 JA4 指纹以 `t` 开头的记录，得到 9,919 条 TCP/TLS 流。
+
+按流开始时间排序，以 8∶1∶1 比例划分训练集、验证集、测试集。
 
 | 数据分区 | 正常流 | 恶意流 | 合计 |
 | --- | ---: | ---: | ---: |
